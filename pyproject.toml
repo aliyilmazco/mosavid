@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mosavid"
+version = "0.1.0"
+description = "A photomosaic video generator that creates artistic mosaic videos from images"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ali Yilmaz" }]
+readme = "README.md"
+keywords = ["photomosaic", "mosaic", "video", "art", "opencv", "image-processing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Graphics",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "moviepy>=1.0.3",
+    "Pillow>=10.0.0",
+    "tqdm>=4.65.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+mosavid = "cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/aliyilmazco/mosavid"
+Repository = "https://github.com/aliyilmazco/mosavid"
+Issues = "https://github.com/aliyilmazco/mosavid/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "generators", "effects", "audio", "config"]
+include = ["cli.py"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "generators", "effects", "audio", "config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
