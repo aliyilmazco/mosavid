@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
+### Added
+
+- A complete README with every option, visual overviews, a Python example and troubleshooting
+- `--help` shows the default of every option
+- `scripts/render_docs.py` renders the images of the README
+
+### Changed
+
+- Tile images that are not square are cropped to their center instead of being squeezed
+
+### Fixed
+
+- `preset --output` checks the file type and never replaces the input, like the other commands
+
 ## [1.1.0] - 2026-12-24
 
 The first version that works right after installing it. All bundled images are public domain.

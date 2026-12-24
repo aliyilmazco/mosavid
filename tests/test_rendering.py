@@ -14,6 +14,7 @@ from click.testing import CliRunner
 from imageio_ffmpeg import get_ffmpeg_exe
 
 from mosavid.cli import PRESETS, cli, video_size_for
+from mosavid.core.component_loader import ComponentLoader
 from mosavid.media import MediaError, VideoWriter, decode_audio, read_frames
 
 SAMPLE_RATE = 44100
@@ -383,7 +384,7 @@ class TestErrors:
         assert result.exit_code == 2
         assert "Unknown file type" in result.output
 
-    @pytest.mark.parametrize("command", ["image", "timelapse", "satisfying", "video"])
+    @pytest.mark.parametrize("command", ["image", "timelapse", "satisfying", "preset", "video"])
     def test_input_is_never_replaced(self, tmp_path, command):
         photo = tmp_path / ("photo.png" if command == "image" else "photo.mp4")
         photo.write_text("precious")
@@ -405,3 +406,13 @@ class TestErrors:
             assert result.exit_code == 0, result.output
             assert result.output == ""
             assert (tmp_path / name).exists()
+
+
+def test_tiles_are_cropped_and_not_squeezed(tmp_path):
+    """Only the center square of a wide image becomes the tile."""
+    image = np.zeros((100, 300, 3), dtype=np.uint8)
+    image[:, 100:200] = 255
+    cv2.imwrite(str(tmp_path / "wide.png"), image)
+    tiles, colors = ComponentLoader(str(tmp_path), 20).load_components()
+    assert tiles[0].min() == 255
+    assert colors[0].tolist() == [255, 255, 255]

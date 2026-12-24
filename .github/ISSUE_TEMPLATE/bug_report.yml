@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The full command, please
+      placeholder: mosavid timelapse -i photo.jpg --duration 15
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get? Images and videos help a lot
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: "The output of the same command with --verbose: mosavid --verbose timelapse ..."
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of mosavid --version
+      placeholder: mosavid, version 1.1.1
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Windows 11, Python 3.13
+    validations:
+      required: true

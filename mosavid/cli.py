@@ -86,8 +86,9 @@ pool_option = click.option(
     "--pool",
     "-p",
     default=BUNDLED_POOL,
+    show_default="800 bundled artworks",
     type=click.Path(exists=True, file_okay=False),
-    help="Directory with your own tile images (default: bundled CC0 artworks)",
+    help="Directory with your own tile images",
 )
 stride_option = click.option(
     "--stride", "-s", default=10, type=click.IntRange(min=1, max=500), help="Tile size (pixels)"
@@ -110,8 +111,10 @@ aspect_ratio_option = click.option(
 )
 
 
-def check_output(ctx: click.Context, _, output: str) -> str:
+def check_output(ctx: click.Context, _, output: Optional[str]) -> Optional[str]:
     """Refuse outputs that would fail after a long render or replace the input."""
+    if output is None:
+        return None
     input_path = ctx.params.get("input_path")
     if input_path and os.path.realpath(output) == os.path.realpath(input_path):
         raise click.BadParameter("Input and output are the same file")
@@ -125,7 +128,7 @@ def check_output(ctx: click.Context, _, output: str) -> str:
     return output
 
 
-def output_option(default: str, help_text: str = "Output video path"):
+def output_option(default: Optional[str], help_text: str = "Output video path"):
     return click.option(
         "--output",
         "-o",
@@ -141,7 +144,6 @@ def resolution_option(default: str):
         "--resolution",
         "-r",
         default=default,
-        show_default=True,
         type=click.Choice(list(RESOLUTIONS.keys())),
         help="Video resolution (auto: same as the mosaic)",
     )
@@ -151,7 +153,6 @@ def fit_option(default: str):
     return click.option(
         "--fit",
         default=default,
-        show_default=True,
         type=click.Choice(["pad", "crop", "extend"]),
         help="When image and video have different shapes: pad adds bars, crop fills the frame, "
         "extend continues the edges as mosaic",
@@ -271,7 +272,7 @@ class MosavidGroup(click.Group):
 # ---------------------------------------------------------------------------
 
 
-@click.group(cls=MosavidGroup)
+@click.group(cls=MosavidGroup, context_settings={"show_default": True})
 @click.version_option(version=__version__, prog_name="mosavid")
 @click.option("--verbose", "-v", is_flag=True, help="Verbose output")
 @click.option("--quiet", "-q", is_flag=True, help="Minimal output")
@@ -512,7 +513,7 @@ def comparison(
 
 @cli.command()
 @input_image_option
-@click.option("--output", "-o", default=None, help="Output video path (auto-generated)")
+@output_option(None, "Output video path (default: data/<image>_<preset>.mp4)")
 @pool_option
 @click.option(
     "--preset",

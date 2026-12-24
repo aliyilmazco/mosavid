@@ -44,7 +44,11 @@ class ComponentLoader:
             if image is None:
                 logger.debug(f"Skipping image: {image_path}")
                 return None, None
-            shrinking = self.tile_size < min(image.shape[:2])
+            height, width = image.shape[:2]
+            side = min(height, width)
+            top, left = (height - side) // 2, (width - side) // 2
+            image = image[top : top + side, left : left + side]
+            shrinking = self.tile_size < side
             image = cv2.resize(
                 image,
                 (self.tile_size, self.tile_size),
