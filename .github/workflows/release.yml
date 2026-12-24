@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes a tagged version to PyPI with Trusted Publishing, so no token is stored.
-# Start it on the tag, once CI has passed: gh workflow run release.yml --ref v1.1.0
+# Start it on the tag, once CI has passed: gh workflow run release.yml --ref vX.Y.Z
 on:
   workflow_dispatch:
 

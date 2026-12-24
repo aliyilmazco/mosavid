@@ -1,11 +1,12 @@
 [build-system]
-requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "mosavid"
-dynamic = ["version", "readme"]
+dynamic = ["version"]
 description = "Turn photos into photomosaics and animated mosaic videos from the command line"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -52,14 +53,6 @@ Changelog = "https://github.com/aliyilmazco/mosavid/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "mosavid/__init__.py"
-
-# On PyPI the package is installed by name instead of from GitHub
-[tool.hatch.metadata.hooks.fancy-pypi-readme]
-content-type = "text/markdown"
-fragments = [{ path = "README.md" }]
-substitutions = [
-    { pattern = 'git\+https://github\.com/aliyilmazco/mosavid\.git', replacement = "mosavid" },
-]
 
 [tool.hatch.build.targets.wheel]
 packages = ["mosavid"]

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/aliyilmazco/mosavid/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/aliyilmazco/mosavid/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/aliyilmazco/mosavid/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/aliyilmazco/mosavid"></a>
+  <a href="https://pypi.org/project/mosavid/"><img alt="PyPI" src="https://img.shields.io/pypi/v/mosavid"></a>
   <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10%20to%203.14-blue">
   <img alt="Linux, macOS, Windows" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey">
   <a href="https://github.com/aliyilmazco/mosavid/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -46,13 +46,13 @@
 mosavid needs Python 3.10 or newer and runs on Linux, macOS and Windows.
 
 ```bash
-pip install git+https://github.com/aliyilmazco/mosavid.git
+pip install mosavid
 ```
 
 To keep it apart from your other packages, use [pipx](https://pipx.pypa.io):
 
 ```bash
-pipx install git+https://github.com/aliyilmazco/mosavid.git
+pipx install mosavid
 ```
 
 <details>
