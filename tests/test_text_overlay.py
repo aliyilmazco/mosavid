@@ -1,7 +1,10 @@
 """Tests for effects.text_overlay module."""
 
+import contextlib
+
 import numpy as np
 import pytest
+from PIL import ImageFont
 
 from mosavid.effects import text_overlay
 from mosavid.effects.text_overlay import TextOverlay, TextStyle
@@ -148,3 +151,20 @@ class TestTitleLayout:
     def test_short_title_stays_on_one_line(self):
         rows, _ = self.drawn("Hello", 80)
         assert rows[-1] - rows[0] < 80
+
+    def test_long_title_without_spaces_is_wrapped(self):
+        rows, columns = self.drawn("神奈川沖浪裏" * 5, 80)
+        assert columns[0] > 0
+        assert columns[-1] < 1079
+        assert rows[-1] - rows[0] > 160  # Three lines
+
+    @pytest.mark.parametrize("text", ["Çığ", "Привет", "蒙娜丽莎", "モナ・リザ", "모나리자"])
+    def test_font_has_the_letters_of_the_title(self, text):
+        """Chinese, Japanese and Korean titles used to be rows of empty boxes."""
+        installed = []
+        for name in text_overlay.SYSTEM_FONTS:
+            with contextlib.suppress(OSError):
+                installed.append(ImageFont.truetype(name, 40))
+        if all(text_overlay.missing_letters(font, text) for font in installed):
+            pytest.skip("No installed font has these letters")
+        assert text_overlay.missing_letters(text_overlay.load_font(None, 40, text), text) == 0

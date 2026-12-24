@@ -10,24 +10,42 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-# The first one that exists is used: macOS, Windows, Linux
+# The first one that has every letter of the text is used: macOS, Windows, Linux
 SYSTEM_FONTS = (
     "/System/Library/Fonts/Helvetica.ttc",
     "arial.ttf",
     "DejaVuSans.ttf",
     "LiberationSans-Regular.ttf",
+    # Chinese, Japanese and Korean
+    "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+    "msyh.ttc",
+    "YuGothM.ttc",
+    "malgun.ttf",
+    "NotoSansCJK-Regular.ttc",
 )
 
 
+def missing_letters(font: ImageFont.FreeTypeFont, text: str) -> int:
+    """Count the letters that the font can only draw as an empty box."""
+    box = bytes(font.getmask("\U0010ffff"))
+    return sum(bytes(font.getmask(letter)) == box for letter in set("".join(text.split())))
+
+
 @lru_cache(maxsize=32)
-def load_font(path: Optional[str], size: int) -> ImageFont.FreeTypeFont:
-    """Load a font file, or a system font if there is none."""
+def load_font(path: Optional[str], size: int, text: str = "") -> ImageFont.FreeTypeFont:
+    """Load a font file, or the system font that fits the text best."""
+    fonts = []
     for candidate in ((path,) if path else ()) + SYSTEM_FONTS:
         try:
-            return ImageFont.truetype(candidate, size)
+            font = ImageFont.truetype(candidate, size)
         except OSError:
             continue
-    return ImageFont.load_default(size)
+        missing = missing_letters(font, text)
+        if not missing:
+            return font
+        fonts.append((missing, len(fonts), font))
+    return min(fonts)[2] if fonts else ImageFont.load_default(size)
 
 
 @dataclass
@@ -112,9 +130,9 @@ class TextOverlay:
         )
         self.add_title(full_text, "top_left", step_style, start_time, duration)
 
-    def _get_font(self, style: TextStyle) -> ImageFont.FreeTypeFont:
+    def _get_font(self, style: TextStyle, text: str) -> ImageFont.FreeTypeFont:
         """Get font object."""
-        return load_font(style.font_path, style.font_size)
+        return load_font(style.font_path, style.font_size, text)
 
     def _wrap(self, draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> str:
         """Break a text into lines that fit into the given width."""
@@ -126,6 +144,13 @@ class TextOverlay:
                 if line and draw.textlength(longer, font=font) > max_width:
                     lines.append(line)
                     longer = word
+                # Without spaces, as in Chinese, the line ends at any letter
+                while len(longer) > 1 and draw.textlength(longer, font=font) > max_width:
+                    end = len(longer) - 1
+                    while end > 1 and draw.textlength(longer[:end], font=font) > max_width:
+                        end -= 1
+                    lines.append(longer[:end])
+                    longer = longer[end:]
                 line = longer
             lines.append(line)
         return "\n".join(lines)
@@ -178,7 +203,7 @@ class TextOverlay:
         frame_h, frame_w = frame.shape[:2]
 
         for entry in active_entries:
-            font = self._get_font(entry.style)
+            font = self._get_font(entry.style, entry.text)
 
             # Calculate text size
             padding = entry.style.padding
