@@ -14,7 +14,20 @@
 </p>
 
 <p align="center">
-  <img alt="Van Gogh's Wheat Field with Cypresses being rebuilt out of small artworks in a spiral" src="https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/satisfying.gif">
+  <b>English</b> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.tr.md">Türkçe</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.es.md">Español</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.de.md">Deutsch</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.fr.md">Français</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.ru.md">Русский</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.zh-CN.md">简体中文</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.ja.md">日本語</a> ·
+  <a href="https://github.com/aliyilmazco/mosavid/blob/main/docs/i18n/README.ko.md">한국어</a>
+</p>
+
+<p align="center">
+  <img alt="Hokusai's Great Wave being rebuilt out of small artworks in a spiral" src="https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/satisfying.gif">
 </p>
 
 <p align="center">
@@ -92,7 +105,7 @@ mosavid image -i photo.jpg -o mosaic.png
 mosavid preset -i photo.jpg --preset short --music song.mp3 -o short.mp4
 ```
 
-No photo at hand? Two paintings are in
+No photo at hand? The Great Wave and the Mona Lisa are in
 [`examples/`](https://github.com/aliyilmazco/mosavid/tree/main/examples).
 
 ## Commands
@@ -117,7 +130,7 @@ No photo at hand? Two paintings are in
 mosavid image -i photo.jpg -o mosaic.png --stride 10
 ```
 
-![Mosaic of a wheat field made of small artworks](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/image.png)
+![Mosaic of the Great Wave made of small artworks](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/image.png)
 
 `--aspect-ratio 16:9`, `9:16` or `1:1` extends the image to another shape and fills the new area with
 mosaic.
@@ -126,7 +139,7 @@ mosaic.
 
 ```bash
 mosavid satisfying -i photo.jpg -o build.mp4 \
-  --stride 24 --tiles-per-second 130 --order spiral
+  --stride 20 --tiles-per-second 200 --order spiral
 ```
 
 | Option | Description | Default |
@@ -138,8 +151,8 @@ mosavid satisfying -i photo.jpg -o build.mp4 \
 | `--easing`, `--no-easing` | Slow start and end, or a constant speed | on |
 | `--fps` | Frames per second (1 to 120) | `30` |
 
-The expected length is printed before rendering starts. The default speed is calm: a 1500x1160 photo
-has 17,400 tiles of 10 pixels, which takes almost an hour of video. Use larger tiles or a higher speed
+The expected length is printed before rendering starts. The default speed is calm: a 1500x1000 photo
+has 15,000 tiles of 10 pixels, which takes 50 minutes of video. Use larger tiles or a higher speed
 for a shorter one, or let a [preset](#preset) choose the speed.
 
 ### `timelapse`
@@ -163,7 +176,7 @@ mosavid timelapse -i photo.jpg -o timelapse.mp4 \
 mosavid comparison -i photo.jpg -o comparison.mp4 --style slider
 ```
 
-![A slider moving between the original painting and the mosaic](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/comparison.gif)
+![A slider moving between the original picture and the mosaic](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/comparison.gif)
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -177,7 +190,7 @@ mosavid comparison -i photo.jpg -o comparison.mp4 --style slider
 mosavid preset -i photo.jpg -o reel.mp4 --preset instagram_reel
 ```
 
-<img align="right" width="200" alt="Vertical video of a self-portrait being built from the center" src="https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/preset.gif">
+<img align="right" width="200" alt="Vertical video of the Mona Lisa being built from the center" src="https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/preset.gif">
 
 | Preset | Video | Length | Animation, order |
 |--------|-------|--------|------------------|
@@ -213,7 +226,7 @@ corner, up to half the size of the frame.
 `--stride` is the size of a tile in pixels of the input image. Small tiles show more detail, large
 tiles make the single artworks visible.
 
-![The same portrait with tiles of 8, 16 and 32 pixels](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/strides.png)
+![The face of the Mona Lisa with tiles of 8, 16 and 32 pixels](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/strides.png)
 
 ### Animations
 
@@ -232,7 +245,7 @@ slow motion. `none` places tiles without a movement.
 
 A landscape photo does not fill a vertical video. `--fit` decides what happens:
 
-![A landscape painting in a vertical video with bars, cropped and extended](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/fit.png)
+![A landscape picture in a vertical video: with bars, cropped and extended](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/fit.png)
 
 | Value | Effect |
 |-------|--------|
@@ -337,15 +350,15 @@ tests/           test suite
 ### Speed
 
 Measured on an Apple M6 with the
-[1500x1160 example](https://github.com/aliyilmazco/mosavid/blob/main/examples/wheat-field.jpg):
+[1500x1000 example](https://github.com/aliyilmazco/mosavid/blob/main/examples/great-wave.jpg):
 
 | Command | Time |
 |---------|------|
-| `image`, 17,400 tiles | 0.7 s |
-| `quick-test`, 8 s of video | 0.8 s |
-| `timelapse --duration 15` at 1080p | 4 s |
+| `image`, 15,000 tiles | 0.5 s |
+| `quick-test`, 8 s of video | 0.6 s |
+| `timelapse --duration 15` at 1080p | 3 s |
 | `timelapse --duration 15` at 4K | 12 s |
-| `preset short`, 60 s of video | 6 s |
+| `preset short`, 60 s of video | 7 s |
 | `video`, 5 s at 1080p and 30 fps | 21 s |
 
 ## Troubleshooting
@@ -392,10 +405,11 @@ The output path decides the format. Use `.mp4`, `.mov`, `.m4v` or `.mkv` for vid
 </details>
 
 <details>
-<summary><strong>Letters are missing in titles on Linux</strong></summary>
+<summary><strong>Letters are missing in titles</strong></summary>
 
-Titles use DejaVu Sans or Liberation Sans if they are installed, for example with
-`apt install fonts-dejavu-core`. The Docker image already has it.
+The title needs an installed font that has its letters. On Linux, install one with
+`apt install fonts-dejavu-core`, or with `apt install fonts-noto-cjk` for Chinese, Japanese and
+Korean. The Docker image has DejaVu Sans.
 
 </details>
 
@@ -411,17 +425,17 @@ what changed in each version.
 
 ## Image credits
 
-All images are public domain works released under
-[CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+All images show works in the public domain.
 
 - **Tiles:** 800 works from the
-  [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), each listed
-  with title, artist and link in
+  [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), released under
+  [CC0](https://creativecommons.org/publicdomain/zero/1.0/) and listed with title, artist and link in
   [CREDITS.csv](https://github.com/aliyilmazco/mosavid/blob/main/mosavid/tiles/CREDITS.csv)
-- **Examples:** [Wheat Field with Cypresses](https://www.metmuseum.org/art/collection/search/436535)
-  (1889) and [Self-Portrait with a Straw Hat](https://www.metmuseum.org/art/collection/search/436532)
-  (1887) by Vincent van Gogh, from
-  [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)
+- **The Great Wave** by Katsushika Hokusai:
+  [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/45434), CC0
+- **Mona Lisa** by Leonardo da Vinci:
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg),
+  public domain
 
 ## License
 

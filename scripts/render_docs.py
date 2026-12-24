@@ -34,8 +34,8 @@ from mosavid.media import VideoWriter, read_frames
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "docs" / "gifs"
-LANDSCAPE = ROOT / "examples" / "wheat-field.jpg"
-PORTRAIT = ROOT / "examples" / "self-portrait.jpg"
+LANDSCAPE = ROOT / "examples" / "great-wave.jpg"
+PORTRAIT = ROOT / "examples" / "mona-lisa.jpg"
 
 PAPER = (255, 255, 255)
 INK = (40, 40, 40)
@@ -59,7 +59,7 @@ def to_gif(
     """
     Encode a video as a small GIF with its own palette.
 
-    A build starts with its last second, the finished mosaic, because its first frames are empty.
+    A build starts with one second of the finished mosaic, because its first frames are empty.
     """
     chain = (
         f"setpts=PTS/{speed},fps={fps},scale={width}:-1:flags=area,split[a][b];"
@@ -67,8 +67,9 @@ def to_gif(
     )
     source = ["-i", video]
     if build:
-        source = ["-sseof", -speed, "-i", video, "-i", video]
-        chain = f"[0:v][1:v]concat=n=2,{chain}"
+        source = ["-sseof", -0.1, "-i", video, "-i", video]
+        hold = f"tpad=stop_mode=clone:stop_duration={speed}"
+        chain = f"[0:v]{hold}[end];[end][1:v]concat=n=2,{chain}"
     ffmpeg(*source, "-filter_complex", chain, "-loop", "0", TARGET / name)
 
 
@@ -120,8 +121,8 @@ def build_video(engine: MosaicEngine, path: Path, seconds: float, fps: int, **op
 
 def animations(folder: Path) -> None:
     """Large tiles and long animations, so that the movement can be seen."""
-    image = cv2.resize(read_image(str(LANDSCAPE)), (240, 180), interpolation=cv2.INTER_AREA)
-    engine = engine_for(image, 30)
+    image = cv2.resize(read_image(str(LANDSCAPE)), (240, 160), interpolation=cv2.INTER_AREA)
+    engine = engine_for(image, 20)
     kinds = [kind for kind in AnimationType if kind != AnimationType.NONE]
     videos = [
         build_video(
@@ -130,11 +131,11 @@ def animations(folder: Path) -> None:
         for kind in kinds
     ]
     names = [kind.value for kind in kinds]
-    animated_grid(videos, names, (240, 180), 3, 15, "animations.gif", folder)
+    animated_grid(videos, names, (240, 160), 3, 15, "animations.gif", folder)
 
 
 def orders(folder: Path) -> None:
-    image = cv2.resize(read_image(str(LANDSCAPE)), (240, 184), interpolation=cv2.INTER_AREA)
+    image = cv2.resize(read_image(str(LANDSCAPE)), (240, 160), interpolation=cv2.INTER_AREA)
     engine = engine_for(image, 8)
     videos = [
         build_video(
@@ -148,7 +149,7 @@ def orders(folder: Path) -> None:
         )
         for order in PLACEMENT_ORDERS
     ]
-    animated_grid(videos, list(PLACEMENT_ORDERS), (240, 184), 3, 12, "orders.gif", folder)
+    animated_grid(videos, list(PLACEMENT_ORDERS), (240, 160), 3, 12, "orders.gif", folder)
 
 
 def strides(_: Path) -> None:
@@ -156,7 +157,7 @@ def strides(_: Path) -> None:
     pictures = []
     for stride in (8, 16, 32):
         mosaic = engine_for(image, stride).generate_mosaic()
-        face = mosaic[330:970, 270:910]
+        face = mosaic[80:720, 144:784]
         pictures.append(cv2.resize(face, (320, 320), interpolation=cv2.INTER_AREA))
     labels = ["--stride 8", "--stride 16", "--stride 32"]
     write_image(str(TARGET / "strides.png"), grid(pictures, labels, 3))
@@ -181,14 +182,14 @@ def image(folder: Path) -> None:
 
 def satisfying(folder: Path) -> None:
     video = folder / "out.mp4"
-    mosavid("satisfying", "-i", LANDSCAPE, "-o", video, "-s", 24, "-t", 130, "--order", "spiral")
+    mosavid("satisfying", "-i", LANDSCAPE, "-o", video, "-s", 20, "-t", 200, "--order", "spiral")
     to_gif(video, "satisfying.gif", 640, 12, speed=1.6)
 
 
 def timelapse(folder: Path) -> None:
     video = folder / "out.mp4"
     mosavid(
-        *("timelapse", "-i", LANDSCAPE, "-o", video, "-s", 12, "-d", 8),
+        *("timelapse", "-i", LANDSCAPE, "-o", video, "-s", 10, "-d", 8),
         *("--adaptive", "--order", "diagonal", "-r", "auto"),
     )
     to_gif(video, "timelapse.gif", 480, 10)
@@ -197,7 +198,7 @@ def timelapse(folder: Path) -> None:
 def comparison(folder: Path) -> None:
     video = folder / "out.mp4"
     mosavid(
-        *("comparison", "-i", LANDSCAPE, "-o", video, "-s", 12, "--style", "slider"),
+        *("comparison", "-i", LANDSCAPE, "-o", video, "-s", 10, "--style", "slider"),
         *("-r", "auto", "--hold-time", 2, "--transition-time", 1.5),
     )
     to_gif(video, "comparison.gif", 480, 10, build=False)

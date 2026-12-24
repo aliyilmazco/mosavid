@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-24
+
+### Added
+
+- The README in nine more languages: Turkish, Spanish, German, French, Portuguese, Russian, Chinese,
+  Japanese and Korean
+
+### Changed
+
+- The examples are now The Great Wave by Hokusai and the Mona Lisa, and all images of the README show
+  them
+
+### Fixed
+
+- `--title` shows Chinese, Japanese and Korean instead of empty boxes, if a font for them is installed
+- Long titles without spaces are wrapped instead of leaving the frame
+
 ## [1.1.1] - 2026-12-24
 
 ### Added

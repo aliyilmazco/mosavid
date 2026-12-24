@@ -62,6 +62,9 @@ into `core/mosaic_engine.py` and `PLACEMENT_ORDERS`, a new preset into `config/p
 `tests/test_readme.py` compares the README with the program: every command, option, preset and choice
 has to exist, and every choice has to be documented.
 
+`docs/i18n` holds the translations of the README. A test makes sure that they have the same commands,
+options, tables and images, so a change to `README.md` belongs into them as well.
+
 The images of the README are rendered by the program itself. Run this after a change that is visible:
 
 ```bash

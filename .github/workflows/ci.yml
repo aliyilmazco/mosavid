@@ -61,7 +61,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install dist/*.whl
-          cp examples/wheat-field.jpg "$RUNNER_TEMP/photo.jpg"
+          cp examples/great-wave.jpg "$RUNNER_TEMP/photo.jpg"
           cd "$RUNNER_TEMP"
           venv/bin/mosavid --version
           venv/bin/mosavid image -i photo.jpg -o mosaic.png
@@ -73,5 +73,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t mosavid .
-      - run: docker run --rm -v "$PWD/examples:/work" mosavid quick-test -i wheat-field.jpg -o test.mp4
+      - run: docker run --rm -v "$PWD/examples:/work" mosavid quick-test -i great-wave.jpg -o test.mp4
       - run: test -s examples/test.mp4
