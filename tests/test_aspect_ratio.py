@@ -5,7 +5,7 @@ Tests for core.aspect_ratio_handler.AspectRatioHandler
 import numpy as np
 import pytest
 
-from core.aspect_ratio_handler import AspectRatioConfig, AspectRatioHandler
+from mosavid.core.aspect_ratio_handler import AspectRatioConfig, AspectRatioHandler
 
 # ---------------------------------------------------------------------------
 # Canvas size calculations

@@ -4,14 +4,14 @@ Tests for config.presets
 
 import pytest
 
-from config.presets import (
+from mosavid.config.presets import (
     PRESETS,
     VideoPreset,
     get_preset,
     get_preset_for_duration,
     list_presets,
 )
-from config.settings import ANIMATION_TYPES, PLACEMENT_ORDERS
+from mosavid.config.settings import ANIMATION_TYPES, PLACEMENT_ORDERS
 
 # ---------------------------------------------------------------------------
 # get_preset

@@ -7,7 +7,8 @@ These tests exercise the CLI surface without creating actual videos.
 import pytest
 from click.testing import CliRunner
 
-from cli import cli
+from mosavid import __version__
+from mosavid.cli import cli
 
 
 @pytest.fixture
@@ -124,7 +125,7 @@ class TestVersion:
     def test_version(self, runner):
         result = runner.invoke(cli, ["--version"])
         assert result.exit_code == 0
-        assert "0.1.0" in result.output
+        assert __version__ in result.output
 
 
 # ---------------------------------------------------------------------------

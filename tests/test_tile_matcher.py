@@ -5,7 +5,7 @@ Tests for core.tile_matcher.TileMatcher
 import numpy as np
 import pytest
 
-from core.tile_matcher import TileMatcher
+from mosavid.core.tile_matcher import TileMatcher
 
 # ---------------------------------------------------------------------------
 # Helpers

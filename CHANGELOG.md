@@ -6,6 +6,59 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+The first version that works right after installing it. All bundled images are public domain.
+
+### Added
+
+- 800 CC0 artworks from the Art Institute of Chicago as bundled tiles, with a credits list
+- `--fit pad|crop|extend` decides what happens when the image and the video have different shapes
+- `--sound-effects` now really plays a sound for the placed tiles
+- Presets with an intro and outro show the original image before and after the build
+- `satisfying` and `preset` print the expected video length before rendering
+- `.webp` tiles, and tile files with upper-case extensions on Linux
+- `python -m mosavid`
+- CI on Linux, macOS and Windows with Python 3.10 to 3.14, including the built package and Docker
+
+### Changed
+
+- Videos are H.264 instead of MPEG-4 Part 2, so they play in browsers and social apps
+- All modules moved into the `mosavid` package (`core` is now `mosavid.core`, and so on)
+- The default tile pool is part of the package instead of a `face` directory next to it
+- `opencv-python-headless` replaces `opencv-python`, and ffmpeg is used directly instead of moviepy
+- `video` is much faster
+- `--resolution auto` stops at 4K, because phones cannot play larger videos
+- Python 3.10 or newer is required
+
+### Fixed
+
+- The installed `mosavid` command failed with `No module named 'cli'`
+- Animated tiles left traces, so finished `drop_in`, `slide_in` and `pop` videos did not show the mosaic
+- Presets ran for up to 87 minutes instead of their stated length, `quick-test` for 47 seconds
+- Speeds above 5 tiles per second were ignored when an animation was used
+- `timelapse --duration` missed the requested length
+- Images were stretched when the video had a different shape
+- `--music` was silently skipped with moviepy 2, and a missing music file was ignored
+- `timelapse` and `comparison` crashed with `--resolution auto`
+- `video` rounded 29.97 fps down to 29, dropped the sound, and drifted with recordings from phones
+- HD videos were not tagged with their color space, so players showed slightly wrong colors
+- Titles were tiny on Linux and in Docker, and long titles were cut off
+- `image` could overwrite the input photo
+- Paths with letters outside ASCII on Windows
+- `--quiet` still printed messages and progress bars
+- The progress bar showed the time of the rendering, not of the video
+- The original and the mosaic did not line up in comparison videos
+- Expected errors are short messages instead of tracebacks, and failed runs leave no broken files
+- The Docker image could not be built on current Debian
+
+### Removed
+
+- The previous tile pool and example images, replaced by public domain works
+- The legacy scripts in `examples/`
+
+## [1.0.0] - 2026-03-28
+
 ### Added
 
 - `video` command for video-to-video mosaic conversion (frame-by-frame processing)

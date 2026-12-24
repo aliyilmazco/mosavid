@@ -5,7 +5,7 @@ Tests for effects.animations (TileAnimator, AnimationType, EasingType)
 import numpy as np
 import pytest
 
-from effects.animations import (
+from mosavid.effects.animations import (
     AnimationFrame,
     AnimationType,
     EasingType,

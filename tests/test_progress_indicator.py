@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from effects.progress_indicator import ProgressIndicator, ProgressStyle
+from mosavid.effects.progress_indicator import ProgressIndicator, ProgressStyle
 
 
 @pytest.fixture
@@ -72,3 +72,12 @@ class TestThemes:
         ind = ProgressIndicator(total_tiles=100, style=style)
         assert ind.gradient_start == ProgressIndicator.THEMES[theme]["gradient_start"]
         assert ind.gradient_end == ProgressIndicator.THEMES[theme]["gradient_end"]
+
+
+def test_statistics_use_video_time(indicator):
+    """10 tiles per second of video, no matter how fast the rendering is."""
+    for frame in range(31):
+        elapsed, eta, speed = indicator._get_time_stats(frame // 3, frame / 30)
+    assert elapsed == pytest.approx(1.0)
+    assert speed == pytest.approx(10, rel=0.1)
+    assert eta == pytest.approx((indicator.total_tiles - 10) / speed)

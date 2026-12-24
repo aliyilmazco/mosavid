@@ -1,0 +1,43 @@
+name: Release
+
+# Publishes a tagged version to PyPI with Trusted Publishing, so no token is stored.
+# Start it on the tag, once CI has passed: gh workflow run release.yml --ref v1.1.0
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" build twine
+      - run: pytest
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Tag and package version must match
+        run: test -f "dist/mosavid-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mosavid/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3

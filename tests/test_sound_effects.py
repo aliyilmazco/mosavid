@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from audio.sound_effects import SoundEffectManager
+from mosavid.audio.sound_effects import SoundEffectManager
 
 
 @pytest.fixture

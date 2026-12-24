@@ -1,265 +1,175 @@
 # mosavid
 
-A photomosaic video generator that creates artistic mosaic videos from images. Transform any photo into a stunning mosaic built from thousands of tiny component images, and watch the process as an animated video.
+[![CI](https://github.com/aliyilmazco/mosavid/actions/workflows/ci.yml/badge.svg)](https://github.com/aliyilmazco/mosavid/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/aliyilmazco/mosavid/blob/main/LICENSE)
 
-## Features
+Turn a photo into a mosaic made of hundreds of small artworks, and watch it being built as a video.
 
-- **5 Output Modes**: Satisfying/ASMR video, Timelapse video, Comparison video, Static image, Video-to-video mosaic
-- **7 Animation Types**: drop-in, fade-in, slide-in, pop, scale-up, rotate-in, none
-- **6 Placement Algorithms**: row-by-row, column-by-column, random, spiral, center-out, diagonal
-- **8 Video Presets**: Short, Standard, Satisfying, Timelapse, Instagram Reel, TikTok, 4K Showcase, Quick Demo
-- **Aspect Ratio Support**: 16:9, 9:16, 1:1 with edge-extend, blur, or color fill
-- **Progress Indicators**: 6 themes (modern, neon, ocean, minimal, fire, glass)
-- **Audio Support**: Background music and sound effects
-- **Text Overlays**: Titles, subtitles, captions with custom fonts
+![A painting being rebuilt out of small artworks](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/satisfying.gif)
 
-## Quick Start
+- Mosaic images, build videos, timelapses, before/after videos, and video-to-video mosaics
+- 7 tile animations, 6 placement orders, 8 presets for Reels, TikTok, 4K and more
+- 800 public domain artworks included as tiles, or bring your own images
+- Background music and tile sounds, titles, progress bar
+- H.264 output that plays in browsers, on phones and in social apps; nothing else to install
+
+## Quick start
 
 ```bash
-pip install mosavid
+pip install git+https://github.com/aliyilmazco/mosavid.git
 
-# Create a satisfying mosaic video
-mosavid satisfying -i examples/1.jpg -o output.mp4
-
-# Quick test (5-10 second low-res video)
-mosavid quick-test -i examples/1.jpg
+mosavid quick-test -i photo.jpg                # 8 second low-res preview
+mosavid image -i photo.jpg -o mosaic.png       # just the mosaic
+mosavid preset -i photo.jpg --preset short     # vertical video for social media
 ```
 
-## Installation
+Needs Python 3.10 or newer. [pipx](https://pipx.pypa.io) works too. To run from a clone, use
+`pip install -e .`
 
-### From PyPI
+With Docker:
 
 ```bash
-pip install mosavid
+docker build -t mosavid .
+docker run --rm -v "$PWD:/work" mosavid image -i photo.jpg -o mosaic.png
 ```
 
-### From Source
+## Commands
+
+Every command takes `--help`. Results go to `data/` unless you pass `--output`.
+
+### `image`: mosaic without a video
 
 ```bash
-git clone https://github.com/aliyilmazco/mosavid.git
-cd mosavid
-pip install -e .
+mosavid image -i examples/wheat-field.jpg -o mosaic.png --stride 10
 ```
 
-### Development Setup
+![Mosaic image](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/image.png)
+
+`--stride` is the tile size in pixels of the input image. Smaller tiles show more detail; larger
+tiles make the single artworks easier to see.
+
+### `satisfying`: tiles fall into place
 
 ```bash
-git clone https://github.com/aliyilmazco/mosavid.git
-cd mosavid
-pip install -e ".[dev]"
+mosavid satisfying -i examples/wheat-field.jpg -o build.mp4 \
+  --animation drop_in --order spiral --tiles-per-second 200 --sound-effects
 ```
 
-## Usage
+The command prints the expected length before it renders. The default is a calm 5 tiles per second,
+which is a long video for a detailed mosaic: use a larger `--stride` or more `--tiles-per-second`
+for a shorter one.
 
-### Satisfying/ASMR Video
-
-Tiles are placed one-by-one with smooth animations:
+### `timelapse`: a build with a fixed length
 
 ```bash
-mosavid satisfying \
-  --input examples/1.jpg \
-  --output mosaic.mp4 \
-  --animation drop_in \
-  --order spiral \
-  --tiles-per-second 5 \
-  --stride 10
+mosavid timelapse -i examples/wheat-field.jpg -o timelapse.mp4 --duration 15 --adaptive
 ```
 
-![Satisfying Video](docs/gifs/satisfying.gif)
+`--adaptive` starts and ends slowly. With `--no-easing` it only speeds up.
 
-### Timelapse Video
+![Timelapse video](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/timelapse.gif)
 
-Fast-forwarded mosaic construction in a target duration:
-
-```bash
-mosavid timelapse \
-  --input examples/1.jpg \
-  --output timelapse.mp4 \
-  --duration 30 \
-  --order row_by_row \
-  --adaptive  # slow start, accelerating speed
-```
-
-![Timelapse Video](docs/gifs/timelapse.gif)
-
-### Comparison Video
-
-Before/after comparison with transitions:
+### `comparison`: before and after
 
 ```bash
-mosavid comparison \
-  --input examples/1.jpg \
-  --output comparison.mp4 \
-  --style wipe \
-  --hold-time 3 \
-  --transition-time 2
+mosavid comparison -i examples/wheat-field.jpg -o comparison.mp4 --style slider
 ```
 
 Styles: `wipe`, `fade`, `slide`, `slider`, `side_by_side`
 
-![Comparison Video](docs/gifs/comparison.gif)
+![Comparison video](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/comparison.gif)
 
-### Preset-Based Generation
-
-Use pre-optimized configurations for specific platforms:
+### `preset`: settings for a platform
 
 ```bash
-mosavid preset \
-  --input examples/1.jpg \
-  --preset short
+mosavid preset -i examples/self-portrait.jpg --preset instagram_reel
 ```
 
-![Preset Video](docs/gifs/preset.gif)
+![Vertical preset video](https://raw.githubusercontent.com/aliyilmazco/mosavid/main/docs/gifs/preset.gif)
 
-### Static Mosaic Image
+| Preset | Video | Length |
+|--------|-------|--------|
+| `short` | 1080x1920 | 15-60 s |
+| `instagram_reel` | 1080x1920 | 15-90 s |
+| `tiktok` | 1080x1920 | 10-60 s |
+| `standard` | 1920x1080 | 1-3 min |
+| `satisfying` | 1920x1080 | 3-10 min |
+| `timelapse` | 1920x1080 | 30-60 s |
+| `4k_showcase` | 3840x2160, 60 fps | 2-5 min |
+| `quick_demo` | 1280x720 | 5-30 s |
 
-Generate a mosaic image without video:
+The speed adapts to the image, so the video always stays inside this length.
+
+### `video`: every frame becomes a mosaic
 
 ```bash
-mosavid image \
-  --input examples/1.jpg \
-  --output mosaic.png \
-  --stride 10
+mosavid video -i clip.mp4 -o mosaic.mp4 --stride 10 --overlay-ratio 0.2
 ```
 
-![Mosaic Image](docs/gifs/image.png)
+Keeps the frame rate and the sound. `--overlay-ratio` shows the original in the corner.
 
-### Video-to-Video Mosaic
+### `list-options`
 
-Convert each frame of a video into a mosaic:
+Prints all presets, resolutions, animations and placement orders.
 
-```bash
-mosavid video \
-  --input video.mp4 \
-  --output mosaic_video.mp4 \
-  --stride 10 \
-  --overlay-ratio 0.2  # show original in corner
-```
-
-![Video to Video](docs/gifs/video_to_video.gif)
-
-### Quick Test
-
-```bash
-mosavid quick-test -i examples/1.jpg
-```
-
-![Quick Test](docs/gifs/quick_test.gif)
-
-### List Available Options
-
-```bash
-mosavid list-options
-```
-
-### Global Options
-
-| Option | Short | Description |
-|--------|-------|-------------|
-| `--verbose` | `-v` | Verbose output (debug logging) |
-| `--quiet` | `-q` | Minimal output (errors only) |
-| `--version` | | Show version |
-| `--help` | | Show help |
-
-### Common Options
+## Common options
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--input` | `-i` | Input image path | Required |
-| `--output` | `-o` | Output path | `data/<type>.mp4` |
-| `--pool` | `-p` | Component images directory | `face` |
+| `--input` | `-i` | Input image or video | required |
+| `--output` | `-o` | Output path | `data/...` |
+| `--pool` | `-p` | Directory with your own tile images | bundled artworks |
 | `--stride` | `-s` | Tile size in pixels (1-500) | `10` |
-| `--resolution` | `-r` | Video resolution | `auto` / `1080p` |
-| `--fps` | | Frames per second (1-120) | `30` |
-| `--aspect-ratio` | `-ar` | Force aspect ratio | None |
-| `--music` | `-m` | Background music file | None |
-| `--title` | | Video title overlay | None |
-| `--progress/--no-progress` | | Show progress bar | Disabled |
+| `--resolution` | `-r` | Video resolution, or `auto` | `auto` / `1080p` |
+| `--fit` | | `pad`, `crop` or `extend`, see below | `pad`, presets `crop` |
+| `--music` | `-m` | Background music, looped to the video length | none |
+| `--title` | | Title at the start of the video | none |
+| `--progress` | | Show a progress bar in the video | off |
 
-## Component Images
+`mosavid --verbose <command>` and `mosavid --quiet <command>` change how much is logged.
 
-The project includes a pool of 1,500+ face images in the `face/` directory. You can use your own tile pool:
+**Resolutions:** `auto` (same as the mosaic), `360p`, `480p`, `720p`, `1080p`, `1440p`, `4k`,
+`shorts` (1080x1920), `square` (1080x1080)
+
+**Fit:** images are never stretched. When the image and the video have different shapes, `pad` adds
+dark bars, `crop` fills the frame with the center of the image, and `extend` continues the edges of
+the image as mosaic. `satisfying` and `image` can also extend an image with `--aspect-ratio 16:9`,
+`9:16` or `1:1`.
+
+**Animations:** `drop_in`, `fade_in`, `slide_in`, `pop`, `scale_up`, `rotate_in`, `none`
+
+**Placement orders:** `row_by_row`, `column_by_column`, `random`, `spiral`, `center_out`, `diagonal`
+
+## Your own tiles
 
 ```bash
-mosavid satisfying -i examples/1.jpg --pool /path/to/your/images
+mosavid image -i photo.jpg --pool /path/to/your/images
 ```
 
-Your component images directory should contain `.jpg` or `.png` files. For best results:
-- Use at least 100+ images for variety
-- All images will be resized to `stride x stride` pixels
-- More diverse colors in your pool = better mosaic quality
+The directory needs `.jpg`, `.png` or `.webp` files. A hundred images are a good start; the more
+different colors they have, the closer the mosaic gets to the photo. Tiles are squares, so square
+images look best.
 
-## Configuration
+## Image credits
 
-### Resolutions
+All images are public domain works released under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-| Name | Dimensions |
-|------|-----------|
-| `360p` | 640x360 |
-| `480p` | 854x480 |
-| `720p` | 1280x720 |
-| `1080p` | 1920x1080 |
-| `1440p` | 2560x1440 |
-| `4k` | 3840x2160 |
-| `short_720p` | 720x1280 |
-| `short_1080p` | 1080x1920 |
-| `square_720p` | 720x720 |
-| `square_1080p` | 1080x1080 |
-
-### Animation Types
-
-| Type | Description |
-|------|------------|
-| `none` | Instant placement |
-| `drop_in` | Tile drops from above |
-| `fade_in` | Gradually appears |
-| `slide_in` | Slides from the side |
-| `pop` | Pops into place with overshoot |
-| `scale_up` | Grows from small to full size |
-| `rotate_in` | Rotates while appearing |
-
-### Placement Orders
-
-| Order | Description |
-|-------|------------|
-| `row_by_row` | Left to right, top to bottom |
-| `column_by_column` | Top to bottom, left to right |
-| `random` | Random placement |
-| `spiral` | Clockwise spiral from edges to center |
-| `center_out` | From center expanding outward |
-| `diagonal` | Diagonal sweep |
-
-## Architecture
-
-```
-mosavid/
-├── core/                 # Mosaic engine
-│   ├── component_loader  # Image pool loading & caching
-│   ├── tile_matcher      # Color-based tile matching
-│   ├── mosaic_engine     # Tile placement algorithms
-│   └── aspect_ratio_handler
-├── generators/           # Video generators
-│   ├── base_generator    # Abstract base class
-│   ├── satisfying_generator  # ASMR-style videos
-│   ├── timelapse_generator   # Speed-up videos
-│   └── comparison_generator  # Before/after videos
-├── effects/              # Visual effects
-│   ├── animations        # Tile animations & easing
-│   ├── progress_indicator    # Progress bar themes
-│   ├── text_overlay      # Text rendering
-│   └── transitions       # Video transitions
-├── audio/                # Audio management
-│   ├── audio_manager     # Background music
-│   └── sound_effects     # Tile placement sounds
-└── config/               # Configuration
-    ├── settings          # Defaults & constants
-    └── presets           # Platform presets
-```
+- **Tiles:** 800 works from the
+  [Art Institute of Chicago](https://www.artic.edu/open-access/open-access-images), each listed
+  with title, artist and link in
+  [CREDITS.csv](https://github.com/aliyilmazco/mosavid/blob/main/mosavid/tiles/CREDITS.csv).
+  `scripts/build_pool.py` rebuilds the collection.
+- **Examples:** [Wheat Field with Cypresses](https://www.metmuseum.org/art/collection/search/436535)
+  (1889) and [Self-Portrait with a Straw Hat](https://www.metmuseum.org/art/collection/search/436532)
+  (1887) by Vincent van Gogh, from
+  [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
 
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](https://github.com/aliyilmazco/mosavid/blob/main/CONTRIBUTING.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The code is available under the
+[MIT License](https://github.com/aliyilmazco/mosavid/blob/main/LICENSE).

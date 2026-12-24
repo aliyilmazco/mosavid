@@ -13,6 +13,7 @@ cd mosavid
 pip install -e ".[dev]"
 
 # Install pre-commit hooks
+pip install pre-commit
 pre-commit install
 ```
 
@@ -39,6 +40,11 @@ Pre-commit hooks will run these automatically before each commit.
 - Ruff defaults (no custom config beyond what's in `pyproject.toml`)
 - Add type hints for all new code
 - Keep functions focused and docstrings clear
+
+## Tile Images
+
+Only images that may be redistributed can be added to `mosavid/tiles`. `scripts/build_pool.py`
+downloads CC0 works and writes the matching `CREDITS.csv`.
 
 ## Submitting Changes
 

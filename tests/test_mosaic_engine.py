@@ -5,7 +5,7 @@ Tests for core.mosaic_engine.MosaicEngine
 import numpy as np
 import pytest
 
-from core.mosaic_engine import MosaicEngine, TilePlacement
+from mosavid.core.mosaic_engine import MosaicEngine, TilePlacement
 
 # All tests in this file use the ``sample_engine`` fixture from conftest.py,
 # which is built from a 100x100 image with stride=10 (10x10 grid = 100 tiles).
@@ -30,8 +30,8 @@ class TestEngineProperties:
 
     def test_non_square_image(self, sample_components_dir):
         """An image with dimensions that are not exact multiples of stride."""
-        from core.component_loader import ComponentLoader
-        from core.tile_matcher import TileMatcher
+        from mosavid.core.component_loader import ComponentLoader
+        from mosavid.core.tile_matcher import TileMatcher
 
         img = np.zeros((95, 105, 3), dtype=np.uint8)
         loader = ComponentLoader(sample_components_dir, tile_size=10)
@@ -187,8 +187,8 @@ class TestGenerateMosaicWithCallback:
 
 class TestStrideValidation:
     def test_stride_larger_than_image_raises(self, sample_components_dir):
-        from core.component_loader import ComponentLoader
-        from core.tile_matcher import TileMatcher
+        from mosavid.core.component_loader import ComponentLoader
+        from mosavid.core.tile_matcher import TileMatcher
 
         small_image = np.zeros((50, 50, 3), dtype=np.uint8)
         loader = ComponentLoader(str(sample_components_dir), 200)

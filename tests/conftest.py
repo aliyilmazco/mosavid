@@ -2,21 +2,13 @@
 Shared fixtures for mosavid test suite.
 """
 
-import os
-import sys
-
 import cv2
 import numpy as np
 import pytest
 
-# Ensure the project root is on sys.path so that imports work.
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
-
-from core.component_loader import ComponentLoader  # noqa: E402
-from core.mosaic_engine import MosaicEngine  # noqa: E402
-from core.tile_matcher import TileMatcher  # noqa: E402
+from mosavid.core.component_loader import ComponentLoader
+from mosavid.core.mosaic_engine import MosaicEngine
+from mosavid.core.tile_matcher import TileMatcher
 
 
 @pytest.fixture

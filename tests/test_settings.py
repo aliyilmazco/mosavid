@@ -4,7 +4,7 @@ Tests for config.settings
 
 import pytest
 
-from config.settings import (
+from mosavid.config.settings import (
     ANIMATION_TYPES,
     DEFAULT_SETTINGS,
     PLACEMENT_ORDERS,

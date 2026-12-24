@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from effects.transitions import TransitionEffect, TransitionType, create_split_view
+from mosavid.effects.transitions import TransitionEffect, TransitionType, create_split_view
 
 
 @pytest.fixture

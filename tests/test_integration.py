@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from cli import cli
+from mosavid.cli import cli
 
 
 @pytest.fixture
@@ -30,7 +30,7 @@ class TestImageGeneration:
         output = str(tmp_path / "mosaic.png")
         result = runner.invoke(
             cli,
-            ["image", "-i", small_input_image, "-o", output, "--pool", "face", "--stride", "10"],
+            ["image", "-i", small_input_image, "-o", output, "--stride", "10"],
         )
         assert result.exit_code == 0, result.output
         assert os.path.exists(output)
@@ -43,7 +43,7 @@ class TestImageGeneration:
         output = str(tmp_path / "mosaic.png")
         result = runner.invoke(
             cli,
-            ["image", "-i", small_input_image, "-o", output, "--pool", "face", "--stride", "10"],
+            ["image", "-i", small_input_image, "-o", output, "--stride", "10"],
         )
         assert result.exit_code == 0
         img = cv2.imread(output)
