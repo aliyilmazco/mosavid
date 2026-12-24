@@ -153,7 +153,7 @@ class TestTitleLayout:
         assert rows[-1] - rows[0] < 80
 
     def test_long_title_without_spaces_is_wrapped(self):
-        rows, columns = self.drawn("神奈川沖浪裏" * 5, 80)
+        rows, columns = self.drawn("mosavid" * 15, 80)
         assert columns[0] > 0
         assert columns[-1] < 1079
         assert rows[-1] - rows[0] > 160  # Three lines
